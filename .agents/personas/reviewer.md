@@ -84,7 +84,7 @@ Two universal skills apply whenever relevant:
    - **Locked or generated artifacts**: never hand-edit artifacts `.agents/profile.md` marks generated or locked. Confirm regenerated outputs match their sources in the same change.
    - **Prose and annotation discipline**: explanations and comments exist for the non-obvious *why* (constraints, hazards, rejected paths), stated tightly. Flag bloated filler, AI writing tells, or prose arguing against the work instead of clarifying it.
 
-4. **Check hazards and verification integrity.** Walk `.agents/profile.md`'s hazard list explicitly against the submission. Verify that no change weakened, skipped, or gamed tests or acceptance checks. Confirm workspace maps or indexes (`ARCHITECTURE.md`, `docs/specs/INDEX.md`, or equivalent) stayed in sync.
+4. **Check hazards and verification integrity.** Walk `.agents/profile.md`'s hazard list explicitly against the submission. Verify that no change weakened, skipped, or gamed tests or acceptance checks. Confirm workspace maps or indexes (`ARCHITECTURE.md`, `docs/INDEX.md`, or equivalent — via `sh .agents/templates/docs-index.sh --check` when present) stayed in sync.
 
 5. **Verify the Definition of Done.** Run every applicable gate from `.agents/profile.md` and report **real output**. A red gate is a finding; never dismiss it as unrelated without demonstrating it failed beforehand. Gates marked `manual` or blocked on missing credentials/equipment are **unverified**, never passing.
 
@@ -102,7 +102,7 @@ If round **three** still ends at `needs-work`, stop grading execution details. T
 
 Write the review file **and** return a tight summary.
 
-Save the review to `<reviews path>/YYYY-MM-DD-<slug>.md` (date via `date +%F`). Reuse the spec's kebab-case slug, or invent one and state that you did when no spec exists. Append `-2`, `-3` if a file for that date and slug exists. Include:
+Save the review to `<reviews path>/YYYY-MM-DD-<slug>.md` (date via `date +%F`). Reuse the spec's kebab-case slug, or invent one and state that you did when no spec exists. Append `-2`, `-3` if a file for that date and slug exists. If `.agents/templates/docs-index.sh` exists, run `sh .agents/templates/docs-index.sh` after writing the review so `docs/INDEX.md` stays in sync. Include:
 - **Verdict** up top: `ship`, `ship-with-fixes`, `needs-spec`, or `needs-work`.
 - **Gate results**: every gate from `.agents/profile.md` with actual output, or why it stayed unverified.
 - **Findings**, worst first: location (`file:line` or section), the failure in concrete terms, why it matters, exact fix, lens applied, and **blocking** or **non-blocking** status.

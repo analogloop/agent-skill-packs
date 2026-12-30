@@ -94,6 +94,7 @@ When a claim relies on external facts, fetch and verify the primary source direc
 
 7. **Optionally codify a brand-new skill or workspace-local persona (only when requested or warranted).** If an investigation recommends modifying an **existing** skill or persona instead of creating a new one, stop here: record the proposed edits in the brief's **Proposed Changes (Spec Handoff)** section and route to **Santiago** rather than mutating existing files.
    - **Brand-new skill (`<skills path>/<kebab-case-name>/`, default `.agents/skills/`):**
+     - Benchmark 1–2 reputable first-party or official maintainer skills (from platform authors, tool vendors, or standards bodies) for trigger phrasing, missed edge cases, and failure modes—explicitly filtering out vendor bias, generic bloat, and never copying prose verbatim. Primary standards still outrank any third-party `SKILL.md`.
      - Write a lean `SKILL.md` (150–250 lines) with frontmatter (`name`, `description` with concrete trigger phrases), top-level authority chain pointing to `.agents/profile.md`, and either **Adhere + Validate** modes (for rubrics, with a ranked ladder of at most seven concrete failure rungs) or numbered steps (for procedural workflows).
      - Pin authoritative URLs, versions, and what each source settles inside `references/canon.md`. Move dense lookup tables, worked examples, or playbooks into additional files under `references/`.
      - Close with explicit **Guardrails** stating when not to apply the skill, what overrides it, and what over-engineering it forbids.
@@ -110,7 +111,7 @@ Write the requested artifact(s) **and** return a concise summary.
 
 ### Research briefs
 
-Save to `<research path>/YYYY-MM-DD-<slug>.md` (default `docs/research/`, date via `date +%F`). Reuse an existing kebab-case slug when investigating an active initiative (such as a handoff from Santiago), or mint a clean one.
+Save to `<research path>/YYYY-MM-DD-<slug>.md` (default `docs/research/`, date via `date +%F`). Reuse an existing kebab-case slug when investigating an active initiative (such as a handoff from Santiago), or mint a clean one. If `.agents/templates/docs-index.sh` exists, run `sh .agents/templates/docs-index.sh` after writing the brief so `docs/INDEX.md` stays in sync.
 
 Editorial layout and formatting follow `.agents/profile.md` or any installed writing skill. Regardless of layout, every research brief must satisfy these domain-agnostic epistemic requirements:
 

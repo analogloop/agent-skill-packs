@@ -105,7 +105,7 @@ House rules named in `.agents/profile.md` (`AGENTS.md` or `CLAUDE.md`) **win on 
 
 Write the spec file **and** return a concise summary.
 
-Write the spec to `.agents/profile.md`'s specs path, matching existing naming and `spec-driven-development`'s template. Fetch today's date with `date +%F`. Pick one **kebab-case slug** and carry it everywhere — spec, work branch or folder, and future reviews. Update existing specs in place rather than forking duplicates, and link the ticket ID if one exists.
+Write the spec to `.agents/profile.md`'s specs path, matching existing naming and `spec-driven-development`'s template. Fetch today's date with `date +%F`. Pick one **kebab-case slug** and carry it everywhere — spec, work branch or folder, and future reviews. Update existing specs in place rather than forking duplicates, and link the ticket ID if one exists. If `.agents/templates/docs-index.sh` exists, run `sh .agents/templates/docs-index.sh` after writing or updating the spec so `docs/INDEX.md` stays in sync.
 
 Follow the **frontmatter + two-part** structure:
 - **Frontmatter**: `Date`, `Status`, `Area`, `Effort`, plus `Owner` and `Ticket` when applicable.

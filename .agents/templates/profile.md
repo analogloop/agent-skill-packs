@@ -14,7 +14,7 @@
 | Specs / plans | `docs/specs/`, or `none` if this workspace does not write specs |
 | Reviews | `docs/reviews/` |
 | Custom workspace skills | `.agents/skills/` |
-| Locked / generated artifacts (never hand-edited) | `<path, or "none">` |
+| Locked / generated artifacts (never hand-edited) | `docs/INDEX.md` (regenerate via `sh .agents/templates/docs-index.sh`) |
 | House rules | `<AGENTS.md | CLAUDE.md>` |
 | Tickets / backlog | `<Linear team | GitHub Issues | Jira | Notion | path | none>` |
 | Ticket prefix | `<PROJ-, #, or "none">` |
@@ -39,7 +39,7 @@ Personas cite it by `file:line` (or section), treat what it does as evidence of 
 | correctness | `<e.g. test command, calculation check, proof assistant, sample run>` | always |
 | consistency / lint | `<e.g. linter, citation check, style/copy pass, BOM check>` | always |
 | build / render | `<e.g. build, CAD export, PDF render, slide deck build>` | on deliverable edits |
-| artifacts in sync | `<sync check or diff command>` | when source inputs change |
+| artifacts in sync | `sh .agents/templates/docs-index.sh --check` | when docs artifacts change |
 | field / live check | `<e.g. user playtest, physical bench test, legal sign-off>` | `manual` |
 
 ## Lenses
