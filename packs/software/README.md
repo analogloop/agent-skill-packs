@@ -5,7 +5,7 @@ Domain skills for software engineering workspaces using [`agent-personas`](https
 ## Included skills
 
 - `clean-code` — ranked ladder for maintainability, cohesion, error handling, and clarity.
-- `security-expert` — adversarial application-security review rubric with vulnerability playbooks and primary canon.
+- `security-expert` — adversarial application-security review rubric with ranked failure ladder, multi-source public database/scanner triage (OSV/MAL-*, CISA KEV, FIRST EPSS, deps.dev), 15 vulnerability playbooks (including CI/CD, NHI, race conditions, and AI/MCP), and pinned primary canon.
 - `commit-conventions` — Conventional Commits, atomic history, and PR/branch discipline.
 
 ## Install
